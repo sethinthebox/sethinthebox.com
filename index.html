@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Songs of Savage Era</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      color: #e8e4d9;
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: url('./horse.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #flash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 100;
+    }
+
+    /* The silhouette */
+    #silhouette {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+    }
+
+    #silhouette svg {
+      width: 100%;
+      max-width: 600px;
+      height: 85vh;
+      margin-bottom: -2vh;
+    }
+
+    #flash-overlay.flash {
+      animation: bolt 0.4s ease-out;
+    }
+
+    #silhouette.reveal {
+      animation: silhouette-flash 0.4s ease-out;
+    }
+
+    @keyframes bolt {
+      0%   { opacity: 1; background: rgba(220, 240, 255, 0.9); }
+      10%  { opacity: 0.1; }
+      20%  { opacity: 0.7; }
+      35%  { opacity: 0.05; }
+      50%  { opacity: 0.4; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes silhouette-flash {
+      0%   { opacity: 0.9; filter: brightness(2) contrast(1.5); }
+      15%  { opacity: 0.1; filter: brightness(1); }
+      30%  { opacity: 0.7; filter: brightness(1.8) contrast(1.3); }
+      100% { opacity: 0; filter: brightness(1); }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #9a9080;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: #c4b98a;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-top: 2rem;
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c4b98a, transparent);
+      margin: 2rem auto;
+    }
+
+    .section {
+      padding: 4rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section h2 {
+      font-size: 1.5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: #c4b98a;
+    }
+
+    .video-embed {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #111;
+      border: 1px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+    }
+
+    .cta {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 1rem 2.5rem;
+      border: 1px solid #c4b98a;
+      color: #c4b98a;
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .cta:hover {
+      background: #c4b98a;
+      color: #0a0a0a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem;
+      font-size: 0.8rem;
+      color: #444;
+      letter-spacing: 0.1em;
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+<div id="flash-overlay"></div>
+
+<!-- Savage Silhouette: muscular warrior with sword -->
+<div id="silhouette">
+  <svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background fill so silhouette shows against dark -->
+    <rect x="0" y="0" width="400" height="700" fill="#0a0a0a"/>
+    <!-- Head -->
+    <ellipse cx="200" cy="60" rx="32" ry="38" fill="#1a1a1a"/>
+    <!-- Neck -->
+    <rect x="185" y="90" width="30" height="25" fill="#1a1a1a"/>
+    <!-- Shoulders -->
+    <polygon points="100,115 300,115 280,150 120,150" fill="#1a1a1a"/>
+    <!-- Torso -->
+    <polygon points="120,150 280,150 260,320 140,320" fill="#1a1a1a"/>
+    <!-- Left arm -->
+    <polygon points="100,115 120,150 90,280 60,280 55,200 80,115" fill="#1a1a1a"/>
+    <!-- Right arm raised with sword -->
+    <polygon points="300,115 280,150 310,280 340,280 350,180 320,115" fill="#1a1a1a"/>
+    <!-- Sword raised -->
+    <rect x="340" y="20" width="8" height="200" rx="2" fill="#1a1a1a" transform="rotate(15, 344, 120)"/>
+    <rect x="325" y="195" width="38" height="12" rx="2" fill="#1a1a1a" transform="rotate(15, 344, 200)"/>
+    <!-- Sword tip -->
+    <polygon points="340,20 348,20 344,0" fill="#1a1a1a" transform="rotate(15, 344, 120)"/>
+    <!-- Waist/legs start -->
+    <polygon points="140,320 260,320 240,380 160,380" fill="#1a1a1a"/>
+    <!-- Left leg -->
+    <polygon points="160,380 200,380 190,600 140,600 150,380" fill="#1a1a1a"/>
+    <!-- Right leg -->
+    <polygon points="200,380 240,380 250,600 210,600 200,380" fill="#1a1a1a"/>
+    <!-- Feet -->
+    <ellipse cx="145" cy="608" rx="30" ry="12" fill="#1a1a1a"/>
+    <ellipse cx="245" cy="608" rx="30" ry="12" fill="#1a1a1a"/>
+  </svg>
+</div>
+
+<section class="hero">
+  <h1>Songs of<br>Savagery</h1>
+  <div class="divider"></div>
+  <p class="subtitle">Electronic Soundtracks for the Iron Age</p>
+  <p class="tagline">"Before Sun, Before Moon there was only Iron and Wind."</p>
+  <a href="https://www.youtube.com/@songsofSavagery" target="_blank" class="cta">Listen on YouTube</a>
+</section>
+
+<section class="section">
+  <h2>Latest</h2>
+  <div class="video-embed">
+    <p>Latest video — @songsofSavagery</p>
+  </div>
+</section>
+
+<script>
+  const overlay = document.getElementById('flash-overlay');
+  const silhouette = document.getElementById('silhouette');
+
+  function triggerLightning() {
+    overlay.classList.remove('flash');
+    silhouette.classList.remove('reveal');
+    void overlay.offsetWidth;
+    void silhouette.offsetWidth;
+    overlay.classList.add('flash');
+    silhouette.classList.add('reveal');
+  }
+
+  function scheduleNext() {
+    const delay = 50000 + Math.random() * 20000;
+    setTimeout(() => {
+      triggerLightning();
+      scheduleNext();
+    }, delay);
+  }
+
+  setTimeout(triggerLightning, 5000);
+  scheduleNext();
+
+  document.addEventListener('keydown', triggerLightning);
+</script>
+
+</body>
+</html>
